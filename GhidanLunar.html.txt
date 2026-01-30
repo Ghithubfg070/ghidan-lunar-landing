@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width">
+    <title>Ghidan Lunar Landing</title>
+    <style>
+        body { font-family: -apple-system; margin: 20px; background: #000; color: #fff; }
+        .container { max-width: 400px; margin: auto; text-align: center; }
+        .altimeter { font-size: 48px; font-weight: 900; color: #00ff00; margin: 30px 0; }
+        .param { background: #333; padding: 15px; margin: 10px; border-radius: 10px; font-family: monospace; }
+        button { background: #007AFF; color: white; border: none; padding: 20px 40px; font-size: 20px; border-radius: 15px; margin: 20px; }
+        button:active { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 GHIDAN LUNAR LANDING</h1>
+        <h2>Starship HLS - Shackleton</h2>
+        
+        <div class="param">
+            k mascon: <span id="k">5.38 mm</span><br>
+            g surface: <span id="g">1.653 m/s²</span><br>
+            μ local: <span id="mu">5.645×10¹²</span>
+        </div>
+        
+        <div class="altimeter" id="altitude">100 km</div>
+        
+        <div style="font-size: 18px;">
+            Deorbit: 1×100% | Descent: 3×50% | Touchdown: 3×100%
+        </div>
+        
+        <button onclick="startLanding()">🚀 START LANDING</button>
+        <button onclick="landed()">🟢 TOUCHDOWN!</button>
+    </div>
+
+    <script>
+        let altitude = 100;
+        let landing = false;
+        
+        function updateParams() {
+            const k = 0.00538;
+            const mu = 9e16 * k / 2 / 1e12;
+            const g = mu / Math.pow(1.737e6, 2);
+            
+            document.getElementById('k').innerText = (k*1000).toFixed(2) + ' mm';
+            document.getElementById('g').innerText = g.toFixed(3) + ' m/s²';
+            document.getElementById('mu').innerText = mu.toFixed(3) + '×10¹²';
+        }
+        
+        function startLanding() {
+            landing = true;
+            landInterval = setInterval(() => {
+                altitude -= 0.139;
+                document.getElementById('altitude').innerText = 
+                    (altitude < 0 ? 0 : altitude.toFixed(0)) + ' km';
+                if (altitude <= 0) {
+                    clearInterval(landInterval);
+                    document.querySelector('button').innerText = '🟢 TOUCHDOWN!';
+                }
+            }, 100);
+        }
+        
+        function landed() {
+            clearInterval(landInterval);
+            altitude = 0;
+            document.getElementById('altitude').innerText = '0 km';
+        }
+        
+        updateParams();
+    </script>
+</body>
+</html>
